@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GridXpose | Demonstration</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/demonstration.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/demonstration.js') }}"
+        defer>
+    </script>
+</head>
+
+<body>
+
+    <main class="demonstration-container">
+
+        <!-- Opening: GridXpose title sequence -->
+
+<section id="introStage" class="demo-stage title-stage">
+
+    <div class="title-overlay"></div>
+
+    <div class="title-content">
+
+        <p class="demo-eyebrow">
+    THE CALM BEFORE THE BREACH
+       </p>
+
+        <h1 class="demo-brand">GridXpose</h1>
+
+        <div class="demo-divider"></div>
+
+        <p class="demo-narrative" id="demoNarrative">
+    The network appears silent. An unseen attacker is preparing
+    to test its defences. But every packet leaves a trace—and
+    GridXpose is watching.
+       </p>
+
+    </div>
+
+</section>
+
+        <!-- Stage 2: Waiting for attack -->
+
+<section id="waitingStage" class="waiting-stage" hidden>
+
+    <div class="waiting-content">
+
+        <p class="waiting-eyebrow">
+            GRIDXPOSE · LIVE DEMONSTRATION
+        </p>
+
+        <h2>THE SYSTEM IS LISTENING</h2>
+
+        <p class="waiting-description">
+            The network stands exposed.
+            An intrusion may begin at any moment.
+        </p>
+
+        <div class="waiting-network">
+            <span>ATTACKER</span>
+            <span>→</span>
+            <span>MONITOR</span>
+            <span>→</span>
+            <span>VICTIM</span>
+        </div>
+
+        <h3>AWAITING ATTACK...</h3>
+
+        <p class="terminal-instruction">
+            Execute the following command in the Ubuntu terminal.
+        </p>
+
+        <div class="command-panel">
+
+            <code id="demoAttackCommand">docker exec attacker nmap -sS -p 1-1000 -T4 --max-retries 1 --host-timeout 20s victim</code>
+
+            <button
+                type="button"
+                id="copyAttackCommand">
+                Copy Command
+            </button>
+
+        </div>
+
+        <p id="copyFeedback" aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+        <!-- Stage 3: Attack detected -->
+
+<section id="detectionStage" class="detection-stage" hidden>
+
+    <div class="detection-content">
+
+        <p class="detection-eyebrow">
+            GRIDXPOSE · THREAT ANALYSIS
+        </p>
+
+        <h2>ATTACK DETECTED</h2>
+
+        <p class="detection-description">
+            Suspicious activity has been identified within the monitored network.
+        </p>
+
+        <div class="detection-details">
+
+            <div class="detection-detail">
+                <span>ATTACK TYPE</span>
+                <strong id="detectedAttackType">—</strong>
+            </div>
+
+            <div class="detection-detail">
+                <span>SOURCE IP</span>
+                <strong id="detectedSourceIp">—</strong>
+            </div>
+
+            <div class="detection-detail">
+                <span>CONFIDENCE</span>
+                <strong id="detectedConfidence">—</strong>
+            </div>
+
+            <div class="detection-detail">
+                <span>AUTO-RESPONSE</span>
+                <strong id="detectedResponse">—</strong>
+            </div>
+
+        </div>
+
+        <p id="detectionResult" aria-live="polite"></p>
+
+        <p class="detection-footer">
+            Returning to the live monitoring dashboard...
+        </p>
+
+    </div>
+
+</section>
+
+    </main>
+
+</body>
+</html>

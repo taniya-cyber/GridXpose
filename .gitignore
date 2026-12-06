@@ -1,0 +1,29 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Runtime logs and state
+logs/*
+!logs/.gitkeep
+
+# Raw packet captures
+*.pcap
+
+# Backup files
+*.backup*
+*.visual-backup
+
+# Unused image experiments
+static/images/ghost-key-test*.png
+static/images/ghost-preview.png
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+src/live_detector_backup.py

@@ -1,0 +1,647 @@
+
+/* ==========================================
+   GRIDXPOSE DEMONSTRATION
+   ========================================== */
+
+@font-face {
+    font-family: "Dystopian Canticle";
+    src: url("../fonts/Dystopian-Canticle-Regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/CormorantGaramond-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/CormorantGaramond-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #080808;
+    color: #ded6ca;
+    overflow: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   TITLE STAGE
+   ========================================== */
+
+.title-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background-image: url("../images/charcoal-bgm.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: backgroundReveal 2s ease-out both;
+}
+
+
+/* Dark cinematic overlay */
+
+.title-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.12) 0%,
+            rgba(0, 0, 0, 0.35) 58%,
+            rgba(0, 0, 0, 0.76) 100%
+        );
+
+    z-index: 1;
+}
+
+
+/* ==========================================
+   TITLE CONTENT
+   ========================================== */
+
+.title-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 1100px);
+    padding: 40px 20px;
+
+    text-align: center;
+
+    animation: contentReveal 2s ease-out both;
+}
+
+
+/* Eyebrow text */
+
+.demo-eyebrow {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(16px, 1.5vw, 20px);
+    letter-spacing: 5px;
+    color: #C2B28E;
+    margin-bottom: 32px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+
+    opacity: 0;
+    animation: textReveal 1.4s ease-out 0.5s forwards;
+}
+
+
+/* Main brand title */
+
+.demo-brand {
+    font-family: "Dystopian Canticle", serif;
+    font-size: clamp(65px, 10vw, 135px);
+    font-weight: normal;
+    line-height: 1.05;
+
+    color: #9b1721;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px rgba(155, 23, 33, 0.35),
+        0 0 30px rgba(155, 23, 33, 0.18);
+
+    opacity: 0;
+    transform: translateY(18px);
+
+    animation: brandReveal 2s ease-out 1s forwards;
+}
+
+
+/* Brand tagline */
+
+.demo-tagline {
+    margin-top: 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+
+    font-size: clamp(22px, 3vw, 35px);
+    letter-spacing: 1.5px;
+
+    color: #c2b28e;
+
+    opacity: 0;
+    animation: textReveal 1.8s ease-out 2.1s forwards;
+}
+
+
+/* Decorative divider */
+
+.demo-divider {
+    width: 90px;
+    height: 1px;
+
+    margin: 35px auto 28px;
+
+    background: #8e2028;
+    box-shadow: 0 0 12px rgba(142, 32, 40, 0.65);
+
+    opacity: 0;
+    animation: dividerReveal 1.5s ease-out 2.8s forwards;
+}
+
+
+/* Storyline */
+
+.demo-narrative {
+    max-width: 760px;
+    min-height: 55px;
+
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+
+    font-size: clamp(20px, 2.3vw, 29px);
+    line-height: 1.5;
+
+    color: #d0c5b6;
+
+    opacity: 0;
+    animation: textReveal 1.8s ease-out 3.2s forwards;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes backgroundReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.025);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes brandReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dividerReveal {
+    from {
+        opacity: 0;
+        width: 0;
+    }
+
+    to {
+        opacity: 1;
+        width: 90px;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+
+/* ==========================================
+   WAITING FOR ATTACK STAGE
+   ========================================== */
+
+.waiting-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+
+    background:
+        linear-gradient(
+            rgba(5, 5, 5, 0.72),
+            rgba(5, 5, 5, 0.88)
+        ),
+        url("../images/charcoal-bgm.png") center / cover no-repeat;
+
+    overflow-y: auto;
+}
+
+.waiting-content {
+    width: min(900px, 100%);
+    text-align: center;
+    padding: 30px 15px;
+}
+
+/* Small heading */
+
+.waiting-eyebrow {
+    font-family: "Cormorant Garamond", serif;
+    color: #A52A32;
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+}
+
+/* Main heading */
+
+.waiting-content h2 {
+    font-family: "Dystopian Canticle", serif;
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.2;
+
+    color: #A52A32;
+
+    text-shadow: 0 0 22px rgba(165, 42, 50, 0.3);
+}
+
+/* Description */
+
+.waiting-description {
+    margin: 18px auto 30px;
+    max-width: 650px;
+
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(19px, 2.2vw, 25px);
+    line-height: 1.5;
+}
+
+/* Network path */
+
+.waiting-network {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    margin: 35px auto;
+    flex-wrap: wrap;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #C2B28E;
+}
+
+.waiting-network span:nth-child(odd) {
+    padding: 12px 20px;
+    border: 1px solid rgba(194, 178, 142, 0.35);
+    border-radius: 4px;
+    background: rgba(20, 20, 20, 0.55);
+}
+
+.waiting-network span:nth-child(even) {
+    color: #A52A32;
+    font-size: 23px;
+}
+
+/* Waiting status */
+
+.waiting-content h3 {
+    margin-top: 35px;
+
+    color: #A52A32;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(21px, 2.5vw, 28px);
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    animation: waitingPulse 2s ease-in-out infinite;
+}
+
+@keyframes waitingPulse {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+}
+
+/* Terminal instructions */
+
+.terminal-instruction {
+    margin: 20px auto 15px;
+
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* Command panel */
+
+.command-panel {
+    width: min(850px, 100%);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px;
+
+    background: rgba(8, 8, 8, 0.88);
+    border: 1px solid rgba(165, 42, 50, 0.55);
+    border-radius: 7px;
+}
+
+.command-panel code {
+    flex: 1;
+    min-width: 0;
+
+    color: #D8C9AD;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+/* Copy button */
+
+#copyAttackCommand {
+    flex-shrink: 0;
+
+    padding: 12px 17px;
+
+    background: #651D24;
+    border: 1px solid #9B3039;
+    border-radius: 4px;
+
+    color: #F0E7D9;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+#copyAttackCommand:hover {
+    background: #8A252E;
+}
+
+#copyAttackCommand:focus-visible {
+    outline: 2px solid #C2B28E;
+    outline-offset: 3px;
+}
+
+/* Copy feedback */
+
+#copyFeedback {
+    min-height: 25px;
+    margin-top: 12px;
+
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+}
+
+/* Stage transition */
+
+.stage-leaving {
+    animation: stageFadeOut 0.9s ease forwards;
+}
+
+.stage-entering {
+    animation: stageFadeIn 0.9s ease forwards;
+}
+
+@keyframes stageFadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes stageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 650px) {
+    .waiting-network {
+        gap: 10px;
+    }
+
+    .command-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #copyAttackCommand {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   ATTACK DETECTED STAGE
+   ========================================== */
+
+.detection-stage {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(
+            rgba(5, 5, 5, 0.78),
+            rgba(5, 5, 5, 0.91)
+        ),
+        url("../images/charcoal-bgm.png") center / cover no-repeat;
+}
+
+.detection-content {
+    width: min(850px, 100%);
+    text-align: center;
+}
+
+/* Eyebrow */
+
+.detection-eyebrow {
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+/* Main heading */
+
+.detection-content h2 {
+    color: #A52A32;
+    font-family: "Dystopian Canticle", serif;
+    font-size: clamp(45px, 7vw, 85px);
+    font-weight: normal;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 25px rgba(165, 42, 50, 0.4);
+}
+
+/* Description */
+
+.detection-description {
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 20px auto 35px;
+}
+
+/* Detection information */
+
+.detection-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin: 30px auto;
+}
+
+.detection-detail {
+    padding: 24px 16px;
+
+    background: rgba(12, 12, 12, 0.82);
+    border: 1px solid rgba(165, 42, 50, 0.38);
+    border-radius: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detection-detail span {
+    color: #AFA18C;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.detection-detail strong {
+    color: #E0D2BD;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Detection summary */
+
+#detectionResult {
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* Return message */
+
+.detection-footer {
+    color: #A52A32;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    margin-top: 28px;
+
+    animation: waitingPulse 2s ease-in-out infinite;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .detection-details {
+        grid-template-columns: 1fr;
+    }
+}

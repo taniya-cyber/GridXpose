@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090B0F">
+
+    <title>GridXpose | Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/dashboard.js') }}"
+        defer
+    ></script>
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Navigation drawer -->
+
+    <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+
+        <div class="drawer-brand">
+
+    <img
+        src="{{ url_for('static', filename='images/gx-logo.png') }}"
+        alt=""
+        aria-hidden="true"
+        class="drawer-logo">
+
+    <span>GridXpose</span>
+
+</div>
+
+        <nav class="drawer-navigation">
+
+            <a href="#home">Home</a>
+
+            <a href="#system-overview">System Overview</a>
+
+            <a href="#traffic-analysis">Live Monitoring</a>
+
+            <a href="#recent-alerts">Detection History</a>
+
+            <a href="#auto-response">Auto-Response</a>
+
+            <a href="#system-information">System Information</a>
+
+        </nav>
+
+        <!-- Decorative vintage TV will be designed later -->
+
+        <div class="drawer-vintage-art" aria-hidden="true">
+            <div class="vintage-tv">
+                <div class="tv-screen"></div>
+                <div class="tv-controls">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Drawer background -->
+
+    <div
+        class="drawer-backdrop"
+        id="drawerBackdrop"
+        aria-hidden="true">
+    </div>
+
+
+    <!-- Main application -->
+
+    <div class="dashboard-container">
+
+        <!-- Top toolbar -->
+
+        <header class="dashboard-toolbar">
+
+            <button
+                class="toolbar-menu"
+                id="drawerToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navDrawer">
+
+               <span></span>
+               <span></span>
+               <span></span>
+
+            </button>
+
+
+
+            <div class="monitoring-status" id="monitoringStatus">
+
+                <span class="status-indicator"></span>
+
+                <span id="monitoringStatusText">
+                    Checking status...
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <main>
+
+            <!-- Welcome section -->
+
+            <section class="welcome-section" id="home">
+                <div class="dashboard-masthead">
+
+    <img
+        src="{{ url_for('static', filename='images/gx-logo.png') }}"
+        alt="GridXpose penguin mascot"
+        class="dashboard-logo">
+
+       <p class="dashboard-brand-name">
+        GridXpose
+        </p>
+
+</div>
+
+                <p class="welcome-eyebrow">
+                    NETWORK SECURITY & INTELLIGENCE
+                </p>
+
+                <h1>
+                    Wanna see a live attack?
+                </h1>
+
+                <p class="welcome-description">
+                    Observe network traffic, uncover suspicious
+                    activity and witness automated responses.
+                </p>
+
+                <button
+                    class="demonstration-button"
+                    id="startDemoButton"
+                    type="button">
+
+                    Start Demonstration
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+                <a href="#system-overview" class="scroll-indicator">
+                    Scroll to explore
+                </a>
+
+            </section>
+
+
+            <!-- System overview -->
+
+            <section class="system-overview" id="system-overview">
+
+                <h2>System Overview</h2>
+
+                <p class="section-description">
+                    Your isolated network environment
+                </p>
+
+                <div class="network-map">
+
+                    <div class="network-node attacker-node">
+
+                        <h3>Attacker</h3>
+
+                        <p>Source</p>
+
+                        <span id="attackerIp">172.18.0.3</span>
+
+                    </div>
+
+
+                    <div class="network-connection">
+                        →
+                    </div>
+
+
+                    <div class="network-node interface-node">
+
+                        <h3>Network Interface</h3>
+
+                        <p>Monitored bridge</p>
+
+                        <span id="networkInterface">br-70351f5be06c</span>
+
+                    </div>
+
+
+                    <div class="network-connection">
+                        →
+                    </div>
+
+
+                    <div class="network-node victim-node">
+
+                        <h3>Victim</h3>
+
+                        <p>Target</p>
+
+                        <span id="victimIp">172.18.0.2</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Network traffic analysis -->
+
+            <section class="traffic-section" id="traffic-analysis">
+
+                <h2>Network Analysis</h2>
+
+                <div class="traffic-layout">
+
+                    <div class="traffic-panel">
+
+                        <h3>Live Traffic Activity</h3>
+
+                        <div class="traffic-graph" id="trafficRateGraph">
+
+                         <p>Waiting for traffic rate data...</p>
+
+                       </div>
+
+                        <div
+                            class="traffic-chart"
+                            id="trafficChart">
+
+                            <p>
+                                Waiting for live traffic data...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="alerts-panel"
+                        id="recent-alerts">
+
+                        <h3>Recent Alerts</h3>
+
+                        <div id="recentAlerts">
+
+                            <p>
+                                No detection records loaded yet.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Automatic response -->
+
+            <section class="response-section" id="auto-response">
+
+                <h2>Automated Response</h2>
+
+                <div class="response-content" id="responseContent">
+
+                    <p>
+                        Awaiting detection and firewall events...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- System information -->
+
+            <section
+                class="system-information"
+                id="system-information">
+
+                <h2>System Information</h2>
+
+                <p>
+                    GridXpose network monitoring environment
+                </p>
+
+            </section>
+            <div class="system-info-content">
+
+    <h3>Machine Learning</h3>
+
+    <p>Model: <span id="modelName">Waiting...</span></p>
+    <p>Supported Classes: <span id="supportedClasses">Waiting...</span></p>
+    <p>Malicious Classes: <span id="maliciousClasses">Waiting...</span></p>
+
+    <h3>Detection Configuration</h3>
+
+    <p>Detection Window: <span id="detectionWindow">Waiting...</span></p>
+    <p>Blocking Threshold: <span id="blockingThreshold">Waiting...</span></p>
+    <p>Automatic Blocking: <span id="automaticBlocking">Waiting...</span></p>
+
+    <h3>Runtime Status</h3>
+
+    <p>Monitoring: <span id="systemMonitoring">Waiting...</span></p>
+    <p>Total Packets Captured: <span id="systemPacketCount">0</span></p>
+    <p>Last Packet Received: <span id="lastPacketReceived">None</span></p>
+
+</div>
+
+        </main>
+
+
+        <footer class="dashboard-footer">
+
+            GridXpose · Griddle Expose: Sifting Through the Malice
+
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+
+/* ==========================================
+   GRIDXPOSE — INTRO SCREEN
+   ========================================== */
+
+:root {
+    --color-dark: #571903;
+    --color-light: #C2B28E;
+    --color-mid: #987451;
+}
+
+/* ==========================================
+   GRIDXPOSE — CUSTOM FONTS
+   ========================================== */
+
+@font-face {
+    font-family: "Melodrama";
+    src: url("../fonts/Melodrama-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/CormorantGaramond-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Basic reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Main background */
+
+.intro-screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* Your exact two-colour gradient */
+    background: radial-gradient(
+        ellipse at center,
+        #C2B28E 0%,
+        #C2B28E 25%,
+        #571903 100%
+    );
+
+    animation: backgroundReveal 1.8s ease-out both;
+}
+
+/* Faded vintage imagery overlay */
+
+/* Vintage details overlay */
+
+.intro-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("../images/gridxpose_intro_background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+}
+/* Inset rectangular border */
+
+.intro-frame {
+    width: 92%;
+    height: 88vh;
+    height: 88svh;
+
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    z-index: 1;
+}
+/* Brand content */
+
+.intro-content {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Main brand name */
+
+.brand-name {
+    font-family: "Melodrama", Georgia, serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: var(--color-dark);
+
+    opacity: 0;
+    animation: titleReveal 1.5s ease-out 0.8s forwards;
+}
+
+/* Brand tagline */
+
+.brand-tagline {
+    margin-top: 18px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.5vw, 2rem);
+    letter-spacing: 1px;
+
+    color: var(--color-dark);
+
+    opacity: 0;
+    animation: taglineReveal 1.5s ease-out 1.7s forwards;
+}
+
+/* ==========================================
+   ENTRANCE ANIMATIONS
+   ========================================== */
+
+@keyframes backgroundReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes taglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+/* Vintage bulb background illustration */
+
+.intro-screen {
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-frame {
+    position: relative;
+}
+
+.vintage-bulb {
+    position: absolute;
+    top: 5%;
+    right: 8%;
+
+    width: clamp(140px, 20vw, 270px);
+    height: auto;
+
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ENTER TO CONTINUE INSTRUCTION */
+
+.enter-hint {
+    margin-top: 42px;
+
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    color: #571903;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    animation:
+        hintReveal 1s ease-out 3.2s forwards,
+        hintPulse 2s ease-in-out 4.2s infinite;
+}
+
+.enter-hint {
+    margin-top: 42px;
+
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    color: #571903;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    animation:
+        hintReveal 0.8s ease-out 4.2s forwards,
+        hintPulse 2s ease-in-out 5s infinite;
+}
+
+.enter-hint span {
+    font-weight: 700;
+}
+
+@keyframes hintReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        text-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        text-shadow: 0 0 8px rgba(87, 25, 3, 0.35);
+    }
+}
+
+
+/* ==========================================
+   GRIDXPOSE — FUSE FAILURE TRANSITION
+   ========================================== */
+
+.intro-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    background: #000000;
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+/* Triggered when Enter is pressed */
+
+.intro-screen.powering-off::after {
+    visibility: visible;
+    animation: fuseBlackout 1.2s steps(1, end) forwards;
+}
+
+@keyframes fuseBlackout {
+    0% {
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.55;
+    }
+
+    16% {
+        opacity: 0;
+    }
+
+    28% {
+        opacity: 0.85;
+    }
+
+    32% {
+        opacity: 0.08;
+    }
+
+    43% {
+        opacity: 1;
+    }
+
+    48% {
+        opacity: 0.15;
+    }
+
+    56% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

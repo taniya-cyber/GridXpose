@@ -1,0 +1,1078 @@
+
+/* ==========================================
+   GRIDXPOSE — MAIN DASHBOARD
+   ========================================== */
+
+/* 1. FONT DEFINITIONS */
+
+@font-face {
+    font-family: "Melodrama";
+    src: url("../fonts/Melodrama-Bold.otf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Cabinet Grotesk";
+    src: url("../fonts/CabinetGrotesk-Regular.otf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Cabinet Grotesk";
+    src: url("../fonts/CabinetGrotesk-Medium.otf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Cabinet Grotesk";
+    src: url("../fonts/CabinetGrotesk-Bold.otf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Merchant Copy";
+    src: url("../fonts/Merchant%20Copy.ttf");
+}
+
+@font-face {
+    font-family: "1942 Report";
+    src: url("../fonts/1942.ttf");
+}
+
+
+/* 2. DESIGN VARIABLES */
+
+:root {
+    --dashboard-bg: #090B0F;
+    --dashboard-surface: #111722;
+    --dashboard-raised: #171F2D;
+
+    --brand-brown: #571903;
+    --brand-beige: #C2B28E;
+
+    --text-primary: #E9E1D1;
+    --text-muted: #A9A397;
+
+    --border-color: rgba(194, 178, 142, 0.20);
+
+    --success: #83A98A;
+    --warning: #C9A45F;
+    --danger: #C4756B;
+}
+
+
+/* 3. PAGE RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.dashboard-page {
+    min-height: 100vh;
+    background: var(--dashboard-bg);
+    color: var(--text-primary);
+    font-family: "Cabinet Grotesk", sans-serif;
+    position: relative;
+}
+
+
+/* 4. VINTAGE BACKGROUND OVERLAY */
+
+.dashboard-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        url("../images/main-screen-overlay.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0.12;
+    mix-blend-mode: screen;
+
+    pointer-events: none;
+}
+
+.dashboard-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+
+    padding: 0 clamp(20px, 5vw, 65px);
+}
+
+
+/* 5. TOP TOOLBAR */
+
+.dashboard-toolbar {
+    min-height: 88px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-menu {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    padding: 10px;
+    cursor: pointer;
+}
+
+.toolbar-menu span {
+    width: 100%;
+    height: 1.5px;
+    background: var(--brand-beige);
+}
+
+.toolbar-brand {
+    font-family: "Melodrama", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--brand-beige);
+    text-align: center;
+}
+
+.monitoring-status {
+    justify-self: end;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+
+    background: rgba(17, 23, 34, 0.85);
+
+    font-size: 14px;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+
+    background: var(--warning);
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+
+/* 6. WELCOME SECTION */
+
+.welcome-section {
+    min-height: 465px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.welcome-eyebrow {
+    color: var(--brand-beige);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(38px, 5vw, 66px);
+    font-weight: 500;
+    line-height: 1.15;
+    max-width: 850px;
+}
+
+.welcome-description {
+    max-width: 580px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.demonstration-button {
+    margin-top: 35px;
+
+    padding: 15px 30px;
+
+    background: var(--brand-beige);
+    color: var(--dashboard-bg);
+
+    border: 1px solid var(--brand-beige);
+    border-radius: 5px;
+
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.demonstration-button span {
+    margin-left: 12px;
+}
+
+.demonstration-button:hover {
+    background: transparent;
+    color: var(--brand-beige);
+}
+
+.scroll-indicator {
+    margin-top: 35px;
+
+    color: var(--text-muted);
+    text-decoration: none;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* 7. SECTION COMMON STYLING */
+
+.system-overview,
+.traffic-section,
+.response-section,
+.system-information {
+    padding: 55px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.system-overview h2,
+.traffic-section h2,
+.response-section h2,
+.system-information h2 {
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.section-description {
+    color: var(--text-muted);
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+
+/* 8. NETWORK MAP */
+
+.network-map {
+    margin-top: 35px;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 17px;
+}
+
+.network-node {
+    min-width: 0;
+
+    background: var(--dashboard-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    padding: 28px 15px;
+    text-align: center;
+}
+
+.network-node h3 {
+    color: var(--brand-beige);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.network-node p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.network-node span {
+    display: block;
+    margin-top: 15px;
+
+    font-family: "Merchant Copy", monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.network-connection {
+    color: var(--brand-beige);
+    font-size: 25px;
+}
+
+
+/* 9. TRAFFIC AND ALERTS */
+
+.traffic-layout {
+    margin-top: 30px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+}
+
+.traffic-panel,
+.alerts-panel,
+.response-content {
+    background: var(--dashboard-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    padding: 25px;
+}
+
+.traffic-panel h3,
+.alerts-panel h3 {
+    color: var(--brand-beige);
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.traffic-chart {
+    min-height: 260px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 20px;
+
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* 10. DETECTION RESPONSE */
+
+.response-content {
+    margin-top: 25px;
+    color: var(--text-muted);
+}
+
+.system-information {
+    color: var(--text-muted);
+}
+
+
+/* 11. FOOTER */
+
+.dashboard-footer {
+    padding: 28px 10px;
+    text-align: center;
+
+    color: var(--text-muted);
+    font-size: 12px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* 12. NAVIGATION DRAWER */
+
+.nav-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: min(340px, 86vw);
+    height: 100vh;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 24px;
+
+    background: #111722;
+    border-right: 1px solid var(--border-color);
+
+    transform: translateX(-102%);
+    transition: transform 0.35s ease;
+
+    overflow-y: auto;
+}
+
+.nav-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-brand {
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--brand-beige);
+    font-family: "Melodrama", serif;
+    font-size: 30px;
+}
+
+.drawer-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.drawer-navigation a {
+    padding: 14px 12px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    border-radius: 5px;
+    transition: 0.2s ease;
+}
+
+.drawer-navigation a:hover {
+    background: var(--dashboard-raised);
+    color: var(--brand-beige);
+}
+
+
+/* 12A. TEMPORARY VINTAGE TV */
+
+.drawer-vintage-art {
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.vintage-tv {
+    width: 220px;
+    max-width: 100%;
+    height: 145px;
+
+    margin: auto;
+    padding: 12px;
+
+    display: flex;
+    gap: 10px;
+
+    background: #241C19;
+    border: 2px solid var(--brand-beige);
+    border-radius: 15px;
+    transform: rotate(-3deg);
+}
+
+.tv-screen {
+    flex: 1;
+
+    background: #080B12;
+    border: 2px solid #8C7552;
+    border-radius: 10px;
+
+    box-shadow: inset 0 0 18px rgba(194, 178, 142, 0.12);
+}
+
+.tv-controls {
+    width: 28px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.tv-controls span {
+    width: 10px;
+    height: 10px;
+
+    border: 2px solid var(--brand-beige);
+    border-radius: 50%;
+}
+
+
+/* 13. DRAWER BACKDROP */
+
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    z-index: 15;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+}
+
+.drawer-backdrop.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* 14. RESPONSIVE LAYOUT */
+
+@media (max-width: 760px) {
+
+    .dashboard-toolbar {
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+    }
+
+    .toolbar-brand {
+        font-size: 23px;
+    }
+
+    .monitoring-status {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .welcome-section {
+        min-height: 390px;
+    }
+
+    .network-map {
+        grid-template-columns: 1fr;
+    }
+
+    .network-connection {
+        transform: rotate(90deg);
+        text-align: center;
+    }
+
+    .traffic-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dashboard reveal after intro blackout */
+
+.dashboard-container {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: dashboardReveal 1.3s ease-out 0.15s forwards;
+}
+
+@keyframes dashboardReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   GRIDXPOSE — LIVE DATA COMPONENTS
+   ========================================== */
+
+/* Packet counter */
+
+.traffic-total {
+    color: var(--brand-beige);
+    font-family: "Merchant Copy", monospace;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+
+/* Packet table */
+
+.traffic-chart {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.packet-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+}
+
+.packet-table th {
+    color: var(--brand-beige);
+    background: var(--dashboard-raised);
+    padding: 14px 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.packet-table td {
+    padding: 13px 12px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.packet-table tbody tr:hover {
+    background: var(--dashboard-raised);
+}
+
+
+/* Recent detection alerts */
+
+.alerts-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alert-entry {
+    padding: 14px;
+    background: var(--dashboard-raised);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+}
+
+.alert-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--brand-beige);
+    font-size: 14px;
+}
+
+.alert-entry p {
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.alert-entry small {
+    display: block;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* Monitoring status */
+
+.status-indicator.active {
+    background: var(--success);
+    box-shadow: 0 0 10px var(--success);
+}
+
+.status-indicator.inactive {
+    background: var(--danger);
+    box-shadow: 0 0 10px var(--danger);
+}
+
+
+/* LIVE TRAFFIC GRAPH */
+
+.traffic-graph {
+    width: 100%;
+    min-height: 230px;
+    padding: 18px 12px;
+
+    background: rgba(9, 11, 15, 0.45);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+}
+
+.traffic-graph > p {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 70px 10px;
+}
+
+.traffic-graph svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.graph-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.graph-summary strong {
+    color: var(--brand-beige);
+}
+
+.graph-labels {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    text-align: center;
+
+    color: var(--text-muted);
+    font-family: "Merchant Copy", monospace;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   AUTOMATED RESPONSE EVENTS
+   ========================================== */
+
+.response-event {
+    padding: 16px;
+    margin-top: 13px;
+
+    background: var(--dashboard-raised);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--text-muted);
+
+    border-radius: 7px;
+}
+
+.response-event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--brand-beige);
+    font-size: 14px;
+}
+
+.response-event p {
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.response-event small {
+    display: block;
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* Response states */
+
+.response-blocked {
+    border-left-color: var(--success);
+}
+
+.response-normal {
+    border-left-color: var(--success);
+}
+
+.response-warning {
+    border-left-color: var(--warning);
+}
+
+.response-failed {
+    border-left-color: var(--danger);
+}
+
+.response-neutral {
+    border-left-color: var(--text-muted);
+}
+
+
+/* ==========================================
+   GRIDXPOSE DASHBOARD BRANDING
+   ========================================== */
+
+.dashboard-masthead {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 24px;
+}
+
+.dashboard-logo {
+    width: clamp(105px, 12vw, 145px);
+    height: clamp(105px, 12vw, 145px);
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.35));
+}
+
+.dashboard-brand-name {
+    font-family: "Melodrama", serif;
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--brand-beige);
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+
+/* ==========================================
+   PERSISTENT TOP TOOLBAR
+   ========================================== */
+
+.dashboard-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    grid-template-columns: 1fr 1fr;
+    padding: 0 24px;
+
+    background: rgba(9, 11, 15, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-menu {
+    justify-self: start;
+}
+
+.monitoring-status {
+    justify-self: end;
+}
+
+
+/* Keep the two toolbar controls aligned on smaller screens */
+
+@media (max-width: 760px) {
+    .dashboard-toolbar {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 0 12px;
+    }
+}
+/* ==========================================
+   WARM VINTAGE TOUCH — LIVE TRAFFIC
+   ========================================== */
+
+.traffic-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(194, 178, 142, 0.07),
+        rgba(17, 23, 34, 0.96)
+    );
+
+    border-color: rgba(194, 178, 142, 0.25);
+}
+
+.traffic-panel .traffic-graph {
+    background: rgba(194, 178, 142, 0.035);
+    border-color: rgba(194, 178, 142, 0.22);
+}
+
+.traffic-panel h3 {
+    color: #C2B28E;
+}
+
+.traffic-panel .traffic-total {
+    color: #C2B28E;
+}
+
+.traffic-panel .packet-table th {
+    background: rgba(194, 178, 142, 0.09);
+    color: #D5C7A8;
+}
+
+.traffic-panel .packet-table td {
+    border-bottom-color: rgba(194, 178, 142, 0.13);
+}
+
+
+/* ==========================================
+   RECENT ALERTS — MUTED BLUE PAPER TONE
+   ========================================== */
+
+.alerts-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(39, 56, 74, 0.94),
+        rgba(24, 35, 48, 0.98)
+    );
+
+    border-color: rgba(194, 178, 142, 0.22);
+}
+
+.alerts-panel h3 {
+    color: #D0C3A5;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+}
+
+.alert-entry {
+    background: rgba(194, 178, 142, 0.045);
+    border-color: rgba(194, 178, 142, 0.20);
+}
+
+.alert-heading {
+    color: #D8C9AC;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+.alert-entry p {
+    color: #D0D0CB;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+}
+
+.alert-entry small {
+    color: #BEB8AC;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   AUTOMATED RESPONSE — WARM CHARCOAL
+   ========================================== */
+
+.response-content {
+    background: linear-gradient(
+        145deg,
+        rgba(55, 45, 35, 0.38),
+        rgba(22, 21, 19, 0.98)
+    );
+
+    border-color: rgba(194, 178, 142, 0.24);
+    color: #D2C5AD;
+}
+
+.response-content > p {
+    color: #C2B28E;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+.response-event {
+    background: rgba(194, 178, 142, 0.055);
+
+    border-top-color: rgba(194, 178, 142, 0.17);
+    border-right-color: rgba(194, 178, 142, 0.17);
+    border-bottom-color: rgba(194, 178, 142, 0.17);
+}
+
+.response-event-header {
+    color: #D8C9AC;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+.response-event p {
+    color: #C9C1B5;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+}
+
+.response-event small {
+    color: #BEB5A5;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   SYSTEM INFORMATION — WARM TYPOGRAPHY
+   ========================================== */
+
+.system-information {
+    color: #D0C5B2;
+}
+
+.system-information > p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #BEB19A;
+    margin-top: 10px;
+}
+
+.system-info-content {
+    margin-top: 28px;
+}
+
+.system-info-content h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #C2B28E;
+
+    margin-top: 28px;
+    margin-bottom: 13px;
+
+    letter-spacing: 0.5px;
+}
+
+.system-info-content h3:first-child {
+    margin-top: 0;
+}
+
+.system-info-content p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #C9C0B2;
+    margin-top: 7px;
+}
+
+.system-info-content p span {
+    color: #E0D0AF;
+    font-weight: 600;
+}
+
+.drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drawer-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
